@@ -63,7 +63,7 @@
   <div class="sheet" style="max-height:92%;width:min(100%,520px);">
     <div class="sumrow"><h3 style="margin:0">Hóa đơn đơn hàng</h3><button class="btn light" type="button" id="closeOrderDetail">Đóng</button></div>
     <iframe id="orderReceiptFrame" title="Hóa đơn đơn hàng" style="width:100%;height:62vh;border:1px solid #dce3ec;border-radius:12px;background:#fff"></iframe>
-    <div class="sheetactions"><button class="btn light" type="button" id="closeOrderDetail2">Đóng</button><button class="btn gold" type="button" id="printOrderDetail">IN HÓA ĐƠN</button></div>
+    <div class="sheetactions"><button class="btn danger" type="button" id="deleteOrderDetail">ĐÁNH DẤU ĐÃ XÓA</button><button class="btn light" type="button" id="closeOrderDetail2">Đóng</button><button class="btn gold" type="button" id="printOrderDetail">IN HÓA ĐƠN</button></div>
   </div>
 </div>
 <div class="modal" id="productModal"><div class="sheet"><h3 id="productModalTitle">Thêm món</h3><div class="field"><label>Tên món<input id="pName"></label></div><div class="field"><label>Danh mục<input id="pCategory" placeholder="Cà phê, Trà sữa..."></label></div><div class="field"><label>Giá theo size (ví dụ: S=20000, M=30000, L=40000). Món một giá nhập: M=30000</label><input id="pPrices" placeholder="S=20000, M=30000, L=40000"></div><div class="field"><label class="checkrow"><input type="checkbox" id="pAvailable" checked> Đang bán</label></div><div class="sheetactions"><button class="btn light" id="cancelProduct">Hủy</button><button class="btn gold" id="saveProduct">LƯU MÓN</button></div></div></div>
@@ -71,7 +71,7 @@
 <script>
 (()=> {
 'use strict';
-const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(+n||0))+'đ', today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentDetailOrder=null;\nconst $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(+n||0))+'đ', today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seed=[
 {category:"Cafe",name:"Cafe Đen",prices:{"S": 20000, "M": 30000, "L": 40000}},
 {category:"Cafe",name:"Cafe Nâu",prices:{"S": 20000, "M": 30000, "L": 40000}},
@@ -214,7 +214,7 @@ function renderOrders(){
   </div>`;
  }).join('')||'<div class="empty">Chưa có đơn hàng</div>';
  document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>{let o=extra.orders.find(o=>o.id===b.dataset.print);if(o&&!o.deletedAt)printOrder(o)});
- document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{let o=extra.orders.find(o=>String(o.id)===String(b.dataset.detail));if(!o)return;const frame=$('orderReceiptFrame');frame.srcdoc=receiptHTML(o);$('orderDetailModal').classList.add('show');$('orderDetailModal').setAttribute('aria-hidden','false');$('printOrderDetail').onclick=()=>{if(o.deletedAt)return alert('Bill đã xóa, không thể in lại.');try{frame.contentWindow.focus();frame.contentWindow.print()}catch(e){printOrder(o)}}});
+ document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{let o=extra.orders.find(o=>String(o.id)===String(b.dataset.detail));if(!o)return;currentDetailOrder=o;const frame=$('orderReceiptFrame');frame.srcdoc=receiptHTML(o);$('deleteOrderDetail').disabled=!!o.deletedAt;$('deleteOrderDetail').textContent=o.deletedAt?'ĐÃ ĐÁNH DẤU XÓA':'ĐÁNH DẤU ĐÃ XÓA';$('deleteOrderDetail').onclick=()=>{if(!currentDetailOrder||currentDetailOrder.deletedAt)return;if(!confirm('Đánh dấu đơn '+currentDetailOrder.id+' là ĐÃ XÓA? Đơn vẫn được lưu để xem lại nhưng không tính doanh thu.'))return;const reason=prompt('Lý do xóa đơn (có thể để trống):','');currentDetailOrder.deletedAt=new Date().toLocaleString('vi-VN');currentDetailOrder.deleteReason=(reason||'').trim();currentDetailOrder.deletedBy='Nhân viên';db.sales.forEach(s=>{if(String(s.orderId)===String(currentDetailOrder.id))s.voided=true});persist();frame.srcdoc=receiptHTML(currentDetailOrder);$('deleteOrderDetail').disabled=true;$('deleteOrderDetail').textContent='ĐÃ ĐÁNH DẤU XÓA';renderOrders();renderSummary();alert('Đơn đã được đánh dấu ĐÃ XÓA và vẫn còn lưu trong lịch sử.');};$('orderDetailModal').classList.add('show');$('orderDetailModal').setAttribute('aria-hidden','false');$('printOrderDetail').onclick=()=>{if(o.deletedAt)return alert('Bill đã xóa, không thể in lại.');try{frame.contentWindow.focus();frame.contentWindow.print()}catch(e){printOrder(o)}}});
  document.querySelectorAll('[data-void]').forEach(b=>b.onclick=()=>{
   const o=extra.orders.find(x=>String(x.id)===String(b.dataset.void));if(!o||o.deletedAt)return;
   if(!confirm('Xóa bill '+o.id+'? Bill sẽ được giữ lại với trạng thái ĐÃ XÓA và không tính vào doanh thu.'))return;

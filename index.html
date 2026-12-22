@@ -62,13 +62,94 @@
 'use strict';
 const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(+n||0))+'đ', today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seed=[
-['Cà phê','Cà phê đen','S=20000,M=30000,L=40000'],['Cà phê','Cà phê nâu','S=20000,M=30000,L=40000'],['Cà phê','Bạc xỉu','S=20000,M=30000,L=40000'],['Cà phê','Kem muối','S=20000,M=30000,L=40000'],['Cà phê','Kem trứng','S=20000,M=30000,L=40000'],['Cà phê','Americano','M=20000,L=30000'],['Cà phê','Cà phê dừa tươi','L=30000'],['Milo - Cacao','Milo','M=30000,L=35000'],['Milo - Cacao','Cacao','M=30000,L=35000'],['Milo - Cacao','Milo dầm','M=30000'],['Milo - Cacao','Milo dầm kem trứng','M=30000'],['Trà sữa','Trà sữa full topping + phô mai viên','M=40000,L=45000'],['Trà trái cây','Trà chanh trân châu trắng','XL=30000'],['Sữa chua','Xoài dầm sữa chua','S=40000'],['Sữa chua','Milo dầm sữa chua','S=30000'],['Sữa chua','Milo dầm sữa chua + phô mai','S=40000'],['Đồ ăn','Gà ủ muối chặt','S=135000'],['Đồ ăn','Gà ủ muối xé','S=140000'],['Đồ ăn','Bò vàng lắc sữa','L=28000']
-].map((x,i)=>({id:'seed'+i,category:x[0],name:x[1],prices:Object.fromEntries(x[2].split(',').map(v=>{let [k,n]=v.split('=');return[k,+n]})),available:true}));
+{category:"Cafe",name:"Cafe Đen",prices:{"S": 20000, "M": 30000, "L": 40000}},
+{category:"Cafe",name:"Cafe Nâu",prices:{"S": 20000, "M": 30000, "L": 40000}},
+{category:"Cafe",name:"Cafe Kem Muối",prices:{"M": 30000, "L": 40000}},
+{category:"Cafe",name:"Cafe Kem Trứng",prices:{"M": 30000, "L": 40000}},
+{category:"Cafe",name:"Bạc Xỉu",prices:{"M": 30000, "L": 40000}},
+{category:"Cafe",name:"Americano",prices:{"L": 25000}},
+{category:"Cafe",name:"Cafe Dừa Tươi",prices:{"L": 30000}},
+{category:"Cacao",name:"Cacao Nguyên Chất",prices:{"M": 25000, "L": 30000}},
+{category:"Cacao",name:"Cacao Trân Châu",prices:{"M": 30000, "L": 35000}},
+{category:"Cacao",name:"Cacao Kem Muối",prices:{"M": 30000, "L": 35000}},
+{category:"Cacao",name:"Cacao Kem Trứng",prices:{"M": 30000, "L": 35000}},
+{category:"Cacao",name:"Cacao Kem Muối Trân Châu",prices:{"M": 35000, "L": 40000}},
+{category:"Cacao",name:"Cacao Kem Trứng Trân Châu",prices:{"M": 35000, "L": 40000}},
+{category:"Milo",name:"Milo Nguyên Chất",prices:{"M": 25000, "L": 30000}},
+{category:"Milo",name:"Milo Trân Châu",prices:{"M": 30000, "L": 35000}},
+{category:"Milo",name:"Milo Kem Muối",prices:{"M": 30000, "L": 35000}},
+{category:"Milo",name:"Milo Kem Trứng",prices:{"M": 30000, "L": 35000}},
+{category:"Milo",name:"Milo Kem Muối Trân Châu",prices:{"M": 35000, "L": 40000}},
+{category:"Milo",name:"Milo Kem Trứng Trân Châu",prices:{"M": 35000, "L": 40000}},
+{category:"Dầm Đá",name:"Xoài Dầm Sữa Chua Trân Châu",prices:{"XL": 40000}},
+{category:"Dầm Đá",name:"Milo Dầm Trân Châu",prices:{"XL": 30000}},
+{category:"Dầm Đá",name:"Milo Dầm Trân Châu + Phô Mai",prices:{"XL": 40000}},
+{category:"Sữa Chua Lắc",name:"Sữa Chua Dâu",prices:{"L": 30000}},
+{category:"Sữa Chua Lắc",name:"Sữa Chua Xoài",prices:{"L": 30000}},
+{category:"Sữa Chua Lắc",name:"Sữa Chua Việt Quất",prices:{"L": 30000}},
+{category:"Sữa Chua Lắc",name:"Sữa Chua Chanh Leo",prices:{"L": 30000}},
+{category:"Sữa Chua Lắc",name:"Sữa Chua Choco Oreo",prices:{"L": 35000}},
+{category:"Latte",name:"Sữa Tươi Sốt Xoài",prices:{"M": 30000, "L": 35000}},
+{category:"Latte",name:"Choco Bạc Hà",prices:{"M": 25000, "L": 35000}},
+{category:"Latte",name:"Khoai Môn Latte Kem Cheese",prices:{"M": 25000, "L": 35000}},
+{category:"Latte",name:"Khoai Môn Latte Sữa Dừa",prices:{"M": 30000, "L": 40000}},
+{category:"Latte",name:"Khoai Môn Latte Việt Quất",prices:{"M": 30000, "L": 40000}},
+{category:"Latte",name:"Matcha Latte Trân Châu",prices:{"M": 25000, "L": 35000}},
+{category:"Latte",name:"Matcha Latte Kem Cheese",prices:{"M": 25000, "L": 35000}},
+{category:"Latte",name:"Matcha Cold Whisk",prices:{"M": 30000, "L": 40000}},
+{category:"Latte",name:"Matcha Latte Xoài",prices:{"M": 30000, "L": 40000}},
+{category:"Latte",name:"Matcha Latte Dâu",prices:{"M": 30000, "L": 40000}},
+{category:"Latte",name:"Matcha Latte Việt Quất",prices:{"M": 30000, "L": 40000}},
+{category:"Trà Sữa",name:"Hồng Trà Sữa Trân Châu + Cheese",prices:{"M": 30000, "L": 35000}},
+{category:"Trà Sữa",name:"Nhài Trà Sữa Trân Châu + Cheese",prices:{"M": 30000, "L": 35000}},
+{category:"Trà Sữa",name:"Nhài Trà Sữa Trân Châu + Kem Matcha",prices:{"M": 35000, "L": 40000}},
+{category:"Trà Sữa",name:"Trà Sữa Trân Châu Kem Trứng",prices:{"M": 30000, "L": 35000}},
+{category:"Trà Sữa",name:"Trà Sữa Trân Châu Kem Trứng Dừa Nướng",prices:{"M": 35000, "L": 40000}},
+{category:"Trà Sữa",name:"Trà Sữa Nướng Trân Châu Đen",prices:{"M": 35000, "L": 40000}},
+{category:"Trà Sữa",name:"Trà Sữa Bạc Hà Choco Trân Châu",prices:{"M": 35000, "L": 40000}},
+{category:"Trà Sữa",name:"Trà Sữa Choco Trân Châu + Cheese",prices:{"M": 35000, "L": 40000}},
+{category:"Trà Sữa",name:"Trà Sữa Matcha Trân Châu + Cheese",prices:{"M": 35000, "L": 40000}},
+{category:"Trà Sữa",name:"Trà Sữa Khoai Môn Trân Châu + Cheese",prices:{"M": 35000, "L": 40000}},
+{category:"Trà Sữa",name:"Trà Sữa Full Topping",prices:{"M": 40000, "L": 45000}},
+{category:"Trà Sữa",name:"Trà Sữa Trân Châu Đường Đen",prices:{"M": 30000, "L": 35000}},
+{category:"Trà Sữa",name:"Sữa Tươi Trân Châu Đường Đen",prices:{"M": 35000, "L": 40000}},
+{category:"Giải Khát",name:"Trà Chanh Trân Châu Trắng",prices:{"L": 20000}},
+{category:"Giải Khát",name:"Quất Lắc Sữa",prices:{"L": 25000}},
+{category:"Giải Khát",name:"Me Đá Dừa Khô",prices:{"L": 25000}},
+{category:"Giải Khát",name:"Trà Dâu Hồng Đào Trân Châu Trắng",prices:{"L": 30000}},
+{category:"Giải Khát",name:"Trà Chanh Leo Trân Châu Trắng",prices:{"L": 30000}},
+{category:"Giải Khát",name:"Trà Việt Quất Trân Châu Trắng",prices:{"L": 30000}},
+{category:"Giải Khát",name:"Trà Tắc Xí Muội Trân Châu Trắng",prices:{"L": 30000}},
+{category:"Giải Khát",name:"Trà Lựu Đỏ Thạch Dừa",prices:{"L": 30000}},
+{category:"Giải Khát",name:"Sen Vàng Hạt Nổ Kem Cheese",prices:{"L": 40000}},
+{category:"Giải Khát",name:"Nhãn Nhài Hạt Nổ Kem Cheese",prices:{"L": 40000}},
+{category:"Giải Khát",name:"Bí Đao Sương Sáo Hạt Chia",prices:{"L": 20000}},
+{category:"Soda",name:"Soda Blue Trân Châu Trắng",prices:{"L": 25000}},
+{category:"Soda",name:"Soda Dâu Trân Châu Trắng",prices:{"L": 25000}},
+{category:"Soda",name:"Soda Việt Quất Trân Châu Trắng",prices:{"L": 25000}},
+{category:"Nước Dừa",name:"Dừa Nguyên Chất",prices:{"L": 35000}},
+{category:"Nước Dừa",name:"Dừa Hạt Nổ",prices:{"L": 30000}},
+{category:"Nước Dừa",name:"Dừa Trân Châu Hoa Đậu Biếc",prices:{"L": 30000}},
+{category:"Nước Dừa",name:"Dừa Tắc Xí Muội",prices:{"L": 30000}},
+{category:"Nước Dừa",name:"Sen Dừa Hạt Chia",prices:{"L": 30000}},
+{category:"Nước Dừa",name:"Coco Matcha Trân Châu Trắng",prices:{"L": 35000}},
+{category:"Nước Dừa",name:"Sen Dừa Sương Sáo",prices:{"L": 35000}},
+{category:"Nước Dừa",name:"Sen Dừa Quế Hoa",prices:{"L": 35000}},
+{category:"Nước Dừa",name:"Sen Dừa Lá Nếp Hạt Chia",prices:{"L": 40000}},
+{category:"Nước Dừa",name:"Dừa Nguyên Chất Full Topping",prices:{"L": 50000}}
+].map((x,i)=>({...x,id:'menu2_'+i,available:true}));
 let db;
 try{db=JSON.parse(localStorage.getItem('taoCoffeeCleanV1'))||{sales:[],expenses:[],employees:[],works:[]}}catch{db={sales:[],expenses:[],employees:[],works:[]}}
 db.sales??=[];db.expenses??=[];db.employees??=[];db.works??=[];
 let extra={orders:[],products:seed,settings:{name:'AN COFFEE',phone:'0942.947.111',address:'163 Nguyễn Du - Lạng Sơn',paper:'58',autoPrint:false},manual:[]};
 try{const x=JSON.parse(localStorage.getItem('anCoffeePOSV1'));if(x){extra={...extra,...x};if(!Array.isArray(extra.products)||!extra.products.length)extra.products=seed}}catch{}
+// Cập nhật menu mặc định phiên bản 2; giữ lại các món do chủ quán tự thêm.
+if(extra.menuCatalogVersion!==2){
+  const builtInIds=new Set(seed.map(p=>p.id));
+  const custom=(Array.isArray(extra.products)?extra.products:[]).filter(p=>!String(p.id||'').startsWith('seed')&&!builtInIds.has(p.id));
+  extra.products=[...seed,...custom];
+  extra.menuCatalogVersion=2;
+}
 let cart=[],activeCat='Tất cả',editingProduct=null,currentProduct=null,selectedSize='',selectedSugar='100%',selectedIce='Bình thường',selectedToppings=[],paymentMethod='cash';
 const persist=()=>{localStorage.setItem('taoCoffeeCleanV1',JSON.stringify(db));localStorage.setItem('anCoffeePOSV1',JSON.stringify(extra))};
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='ordersView')renderOrders();if(id==='summaryView')renderSummary();if(id==='menuView')renderMenu()}
@@ -77,7 +158,7 @@ function categories(){let cats=['Tất cả',...new Set(extra.products.map(p=>p.
 function renderProducts(){categories();let q=$('productSearch').value.trim().toLocaleLowerCase('vi');let items=extra.products.filter(p=>p.available&&(activeCat==='Tất cả'||p.category===activeCat)&&p.name.toLocaleLowerCase('vi').includes(q));$('products').innerHTML=items.map(p=>`<button class="product" data-product="${p.id}"><b>${esc(p.name)}</b><span class="tag">${esc(p.category)}</span><small>${Object.values(p.prices).map(money).join(' · ')}</small></button>`).join('')||'<div class="empty" style="grid-column:1/-1">Không tìm thấy món</div>';document.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>openCustom(b.dataset.product))}
 $('productSearch').oninput=renderProducts;
 function openCustom(id){currentProduct=extra.products.find(p=>p.id===id);if(!currentProduct)return;selectedSize=Object.keys(currentProduct.prices)[0];selectedSugar='100%';selectedIce='Bình thường';selectedToppings=[];$('itemNote').value='';$('itemQty').value=1;$('customTitle').textContent=currentProduct.name;$('customBase').textContent='Chọn tùy chỉnh trước khi thêm vào đơn';renderChoices();$('customModal').classList.add('show')}
-const toppingPrices={'Trân châu trắng':5000,'Trân châu đen':5000,'Phô mai viên':10000,'Thạch':5000,'Kem cheese':10000,'Kem trứng':10000};
+const toppingPrices={'Kem muối':5000,'Kem trứng':5000,'Sương sáo':5000,'Hạt chia':5000,'Trân châu trắng':5000,'Trân châu đen':5000,'Trân châu sợi caramel':10000,'Trân châu hoa đậu biếc':10000,'Hạt sen':10000,'Hạt nổ':10000,'Nhiều sữa chua':5000};
 function choiceGroup(id,items,selected,multi=false){$(id).innerHTML=items.map(x=>`<button type="button" data-value="${esc(x)}" class="${(multi?selected.includes(x):selected===x)?'selected':''}">${esc(x)}${multi?' +'+money(toppingPrices[x]):''}</button>`).join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{if(multi){selectedToppings=selectedToppings.includes(b.dataset.value)?selectedToppings.filter(x=>x!==b.dataset.value):[...selectedToppings,b.dataset.value]}else if(id==='sizeChoices')selectedSize=b.dataset.value;else if(id==='sugarChoices')selectedSugar=b.dataset.value;else selectedIce=b.dataset.value;renderChoices()})}
 function renderChoices(){choiceGroup('sizeChoices',Object.keys(currentProduct.prices),selectedSize);choiceGroup('sugarChoices',['0%','30%','50%','70%','100%'],selectedSugar);choiceGroup('iceChoices',['Không đá','Ít đá','Bình thường','Nhiều đá'],selectedIce);choiceGroup('toppingChoices',Object.keys(toppingPrices),selectedToppings,true);let top=selectedToppings.reduce((n,x)=>n+toppingPrices[x],0),price=(currentProduct.prices[selectedSize]||0)+top;$('customTotal').textContent=money(price*(Math.max(1,+$('itemQty').value||1)))}
 $('itemQty').oninput=renderChoices;$('cancelCustom').onclick=()=>$('customModal').classList.remove('show');

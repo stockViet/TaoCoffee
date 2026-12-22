@@ -71,7 +71,8 @@
 <script>
 (()=> {
 'use strict';
-let currentDetailOrder=null;\nconst $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(+n||0))+'đ', today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentDetailOrder=null;
+const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(+n||0))+'đ', today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seed=[
 {category:"Cafe",name:"Cafe Đen",prices:{"S": 20000, "M": 30000, "L": 40000}},
 {category:"Cafe",name:"Cafe Nâu",prices:{"S": 20000, "M": 30000, "L": 40000}},

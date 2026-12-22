@@ -51,7 +51,7 @@
 <nav class="tabs"><button class="active" data-view="posView"><span>🛒</span>Bán hàng</button><button data-view="ordersView"><span>🧾</span>Đơn hàng</button><button data-view="summaryView"><span>▦</span>Tổng quan</button><button data-view="menuView"><span>☷</span>Thực đơn</button></nav>
 </div>
 
-<div class="modal" id="customModal"><div class="sheet"><h3 id="customTitle">Tùy chỉnh món</h3><div class="muted" id="customBase"></div><div class="field"><label>Chọn size</label><div class="choice" id="sizeChoices"></div></div><div class="field"><label>Đường</label><div class="choice" id="sugarChoices"></div></div><div class="field"><label>Đá</label><div class="choice" id="iceChoices"></div></div><div class="field"><label>Topping (có thể chọn nhiều)</label><div class="choice" id="toppingChoices"></div></div><div class="field"><label>Ghi chú riêng cho món</label><textarea id="itemNote" rows="2" placeholder="Ví dụ: ít ngọt, không kem..."></textarea></div><div class="field"><label>Số lượng</label><input id="itemQty" type="number" min="1" value="1"></div><div class="sumrow total"><span>Thành tiền</span><strong id="customTotal">0đ</strong></div><div class="sheetactions"><button class="btn light" id="cancelCustom">Hủy</button><button class="btn gold" id="addToCart">THÊM VÀO ĐƠN</button></div></div></div>
+<div class="modal" id="customModal"><div class="sheet"><h3 id="customTitle">Tùy chỉnh món</h3><div class="muted" id="customBase"></div><div class="field"><label>Chọn size</label><div class="choice" id="sizeChoices"></div></div><div class="field"><label>Đường</label><div class="choice" id="sugarChoices"></div></div><div class="field"><label>Đá</label><div class="choice" id="iceChoices"></div></div><div class="field"><label>Topping (có thể chọn nhiều)</label><div class="choice" id="toppingChoices"></div></div><div class="field"><label>Ghi chú riêng cho món</label><textarea id="itemNote" rows="2" placeholder="Ví dụ: chặt nhỏ, để riêng nước chấm, ít ngọt, không đá..."></textarea></div><div class="field"><label>Số lượng</label><input id="itemQty" type="number" min="1" value="1"></div><div class="sumrow total"><span>Thành tiền</span><strong id="customTotal">0đ</strong></div><div class="sheetactions"><button class="btn light" id="cancelCustom">Hủy</button><button class="btn gold" id="addToCart">THÊM VÀO ĐƠN</button></div></div></div>
 
 <div class="modal" id="paymentModal"><div class="sheet"><h3>Thanh toán đơn hàng</h3><div class="sumrow total"><span>Khách cần thanh toán</span><strong id="payTotal">0đ</strong></div><div class="field"><label>Phương thức thanh toán</label><div class="choice" id="paymentMethods"><button data-method="cash" class="selected">Tiền mặt</button><button data-method="bank">Chuyển khoản</button><button data-method="split">Kết hợp</button></div></div><div id="splitFields" class="formgrid hidden"><label>Tiền mặt<input id="payCash" type="number" min="0" inputmode="numeric" placeholder="0"></label><label>Chuyển khoản<input id="payBank" type="number" min="0" inputmode="numeric" placeholder="0"></label></div><div class="field"><label>Giảm giá (đồng)</label><input id="discount" type="number" min="0" inputmode="numeric" value="0"></div><div class="field"><label>Ghi chú đơn hàng</label><textarea id="orderNote" rows="2" placeholder="Ghi chú chung..."></textarea></div><div class="sumrow"><span>Tạm tính</span><b id="paySubtotal">0đ</b></div><div class="sumrow"><span>Giảm giá</span><b id="payDiscount">0đ</b></div><div class="sumrow total"><span>TỔNG THANH TOÁN</span><strong id="payFinal">0đ</strong></div><div class="sheetactions"><button class="btn light" id="cancelPayment">Quay lại</button><button class="btn gold" id="confirmPayment">THANH TOÁN & LƯU ĐƠN</button></div></div></div>
 
@@ -136,7 +136,22 @@ const seed=[
 {category:"Nước Dừa",name:"Sen Dừa Sương Sáo",prices:{"L": 35000}},
 {category:"Nước Dừa",name:"Sen Dừa Quế Hoa",prices:{"L": 35000}},
 {category:"Nước Dừa",name:"Sen Dừa Lá Nếp Hạt Chia",prices:{"L": 40000}},
-{category:"Nước Dừa",name:"Dừa Nguyên Chất Full Topping",prices:{"L": 50000}}
+{category:"Nước Dừa",name:"Dừa Nguyên Chất Full Topping",prices:{"L": 50000}},
+{category:"Gà Ủ Muối",name:"Gà Nguyên",prices:{"Nửa con":130000,"1 con":250000}},
+{category:"Gà Ủ Muối",name:"Gà Chặt",prices:{"Nửa con":135000,"1 con":260000}},
+{category:"Gà Ủ Muối",name:"Gà Xé",prices:{"Nửa con":140000,"1 con":270000}},
+{category:"Ăn Vặt",name:"Xúc Xích VN Bé",prices:{"1 cái":8000}},
+{category:"Ăn Vặt",name:"Xúc Xích VN To",prices:{"1 cái":12000}},
+{category:"Ăn Vặt",name:"Lạp Sườn Hà Khẩu",prices:{"1 phần":15000}},
+{category:"Ăn Vặt",name:"Cá Viên Chiên",prices:{"1 phần":40000}},
+{category:"Ăn Vặt",name:"Cá Viên Bơ Tỏi",prices:{"1 phần":45000}},
+{category:"Ăn Vặt",name:"Khoai Tây Lắc Phomai",prices:{"1 phần":40000}},
+{category:"Ăn Vặt",name:"Nem Trần",prices:{"1 cái":6000}},
+{category:"Ăn Vặt",name:"Nem Xù",prices:{"1 cái":7000}},
+{category:"Ăn Vặt",name:"Nem Phomai",prices:{"1 cái":10000}},
+{category:"Ăn Vặt",name:"Phomai Que",prices:{"1 cái":10000}},
+{category:"Ăn Vặt",name:"Gà Viên Chiên Giòn",prices:{"1 phần":40000}},
+{category:"Ăn Vặt",name:"Gà Viên Lắc Phomai",prices:{"1 phần":45000}}
 ].map((x,i)=>({...x,id:'menu2_'+i,available:true}));
 let db;
 try{db=JSON.parse(localStorage.getItem('taoCoffeeCleanV1'))||{sales:[],expenses:[],employees:[],works:[]}}catch{db={sales:[],expenses:[],employees:[],works:[]}}
@@ -146,11 +161,11 @@ try{const x=JSON.parse(localStorage.getItem('anCoffeePOSV1'));if(x){extra={...ex
 extra.toppings=extra.toppings&&typeof extra.toppings==='object'?extra.toppings:{'Kem muối':5000,'Kem trứng':5000,'Sương sáo':5000,'Hạt chia':5000,'Trân châu trắng':5000,'Trân châu đen':5000,'Trân châu sợi caramel':10000,'Trân châu hoa đậu biếc':10000,'Hạt sen':10000,'Hạt nổ':10000,'Nhiều sữa chua':5000,'Trân Châu Phomai':10000};
 if(!Object.prototype.hasOwnProperty.call(extra.toppings,'Trân Châu Phomai'))extra.toppings['Trân Châu Phomai']=10000;
 // Cập nhật menu mặc định phiên bản 2; giữ lại các món do chủ quán tự thêm.
-if(extra.menuCatalogVersion!==2){
+if(extra.menuCatalogVersion!==3){
   const builtInIds=new Set(seed.map(p=>p.id));
   const custom=(Array.isArray(extra.products)?extra.products:[]).filter(p=>!String(p.id||'').startsWith('seed')&&!builtInIds.has(p.id));
   extra.products=[...seed,...custom];
-  extra.menuCatalogVersion=2;
+  extra.menuCatalogVersion=3;
 }
 let cart=[],activeCat='Tất cả',editingProduct=null,currentProduct=null,selectedSize='',selectedSugar='100%',selectedIce='Bình thường',selectedToppings=[],paymentMethod='cash';
 const persist=()=>{localStorage.setItem('taoCoffeeCleanV1',JSON.stringify(db));localStorage.setItem('anCoffeePOSV1',JSON.stringify(extra))};

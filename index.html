@@ -320,5 +320,288 @@ document.getElementById('backupButton').addEventListener('click',()=>{
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
  }catch(e){alert('Không thể sao lưu: '+e.message)}
 });
+ /* ==================================
+   AN COFFEE - AIRPRINT 58MM
+================================== */
+
+(function(){
+
+const SHOP = {
+  name: "AN COFFEE",
+  address: "163 Nguyễn Du - Lạng Sơn",
+  phone: "0942.947.111"
+};
+
+function formatMoney(n){
+  return new Intl.NumberFormat('vi-VN')
+    .format(Number(n)||0) + 'đ';
+}
+
+function formatDate(d){
+  return d ? d.split('-').reverse().join('/') : '';
+}
+
+function printReceipt(sale){
+
+  if(!sale) return;
+
+  const total =
+    (+sale.cash||0) +
+    (+sale.bank||0) +
+    (+sale.other||0);
+
+  const w = window.open('', '_blank');
+
+  if(!w){
+    alert('Safari đang chặn cửa sổ in. Hãy cho phép cửa sổ bật lên.');
+    return;
+  }
+
+  const receipt = `
+  <!DOCTYPE html>
+  <html lang="vi">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width,initial-scale=1">
+
+  <title>Phiếu thu AN Coffee</title>
+
+  <style>
+
+  @page {
+    size: 58mm auto;
+    margin: 2mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    width: 54mm;
+    margin: 0 auto;
+    padding: 2mm 0;
+    font-family: Arial, sans-serif;
+    color: #000;
+    font-size: 11px;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .brand {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .sub {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+
+  .line {
+    border-top: 1px dashed #000;
+    margin: 9px 0;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 15px;
+    margin: 10px 0;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin: 7px 0;
+  }
+
+  .total {
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  .note {
+    overflow-wrap: anywhere;
+  }
+
+  .thanks {
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.6;
+  }
+
+  @media screen {
+    body {
+      padding: 10px;
+    }
+  }
+
+  </style>
+  </head>
+
+  <body>
+
+    <div class="center">
+      <div class="brand">${SHOP.name}</div>
+      <div class="sub">${SHOP.address}</div>
+      <div class="sub">Hotline: ${SHOP.phone}</div>
+    </div>
+
+    <div class="line"></div>
+
+    <h2>PHIẾU THU DOANH THU</h2>
+
+    <div class="row">
+      <span>Mã giao dịch</span>
+      <b>${sale.id}</b>
+    </div>
+
+    <div class="row">
+      <span>Ngày</span>
+      <b>${formatDate(sale.date)}</b>
+    </div>
+
+    <div class="row">
+      <span>Giờ in</span>
+      <b>${new Date().toLocaleTimeString('vi-VN')}</b>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="row">
+      <span>Tiền mặt</span>
+      <b>${formatMoney(sale.cash)}</b>
+    </div>
+
+    <div class="row">
+      <span>Chuyển khoản</span>
+      <b>${formatMoney(sale.bank)}</b>
+    </div>
+
+    <div class="row">
+      <span>Thu khác</span>
+      <b>${formatMoney(sale.other)}</b>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="row total">
+      <span>TỔNG THU</span>
+      <span>${formatMoney(total)}</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="note">
+      Ghi chú: ${sale.note || 'Không có'}
+    </div>
+
+    <div class="thanks">
+      CẢM ƠN QUÝ KHÁCH!<br>
+      Hẹn gặp lại ❤️
+    </div>
+
+  </body>
+  </html>
+  `;
+
+  w.document.open();
+  w.document.write(receipt);
+  w.document.close();
+
+  setTimeout(function(){
+    w.focus();
+    w.print();
+  },500);
+
+}
+
+/* Thêm nút in vào sổ giao dịch */
+
+const oldRenderLedger = renderLedger;
+
+renderLedger = function(ledger){
+
+  oldRenderLedger(ledger);
+
+  const query = ($('ledgerSearch').value || '')
+    .trim().toLocaleLowerCase('vi-VN');
+
+  const filtered = ledger.filter(x =>
+    (ledgerFilter === 'all' || x.type === ledgerFilter) &&
+    (!query || (x.text+' '+x.date)
+      .toLocaleLowerCase('vi-VN').includes(query))
+  );
+
+  document.querySelectorAll('.ledger-item')
+    .forEach((item,index)=>{
+
+      const record = filtered[index];
+
+      if(!record || record.type !== 'sales') return;
+
+      const btn = document.createElement('button');
+
+      btn.type = 'button';
+      btn.textContent = '🖨 In phiếu';
+
+      btn.onclick = function(){
+
+        const sale = db.sales.find(
+          x => x.id === record.id
+        );
+
+        printReceipt(sale);
+
+      };
+
+      item.querySelector('.ledger-actions')
+        ?.appendChild(btn);
+
+    });
+
+};
+
+/* Thêm nút LƯU VÀ IN */
+
+const oldSaveSale = $('saveSale').onclick;
+
+const printSaveButton = document.createElement('button');
+
+printSaveButton.type = 'button';
+printSaveButton.className = 'btn save';
+
+printSaveButton.style.marginTop = '8px';
+
+printSaveButton.textContent = '🖨 LƯU VÀ IN PHIẾU';
+
+$('saveSale').after(printSaveButton);
+
+printSaveButton.onclick = function(){
+
+  const oldCount = db.sales.length;
+
+  oldSaveSale.call($('saveSale'));
+
+  if(db.sales.length > oldCount){
+
+    const sale = db.sales[db.sales.length-1];
+
+    printReceipt(sale);
+
+  }
+
+};
+
+/* Cập nhật giao diện */
+
+render();
+
+})();
 </script>
 </body></html>

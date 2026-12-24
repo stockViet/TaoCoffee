@@ -31,6 +31,58 @@
 .custom-sheet .sheetactions button{min-height:40px}
 .custom-sheet .sumrow.total{margin:5px 0;padding-top:7px;font-size:14px}
 @media(max-width:380px){.size-qty-row{grid-template-columns:minmax(0,1fr) 140px;gap:6px}.qty-field{width:140px}.qty-field .qty-control button{flex-basis:34px!important;width:34px!important;min-width:34px!important}}
+
+/* FIX: keep the quantity stepper directly to the right of size on the same row */
+#customModal .size-qty-row{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  width:100%!important;
+}
+#customModal .size-qty-row>.size-field{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:auto!important;
+}
+#customModal .size-qty-row>.qty-field{
+  flex:0 0 146px!important;
+  width:146px!important;
+  min-width:146px!important;
+  margin-left:auto!important;
+}
+#customModal .size-qty-row .qty-control{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  width:100%!important;
+  margin-top:4px!important;
+}
+#customModal .size-qty-row .qty-control button{
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:38px!important;
+  min-height:38px!important;
+  font-size:21px!important;
+}
+#customModal .size-qty-row .qty-control input{
+  flex:0 0 42px!important;
+  width:42px!important;
+  max-width:42px!important;
+  height:38px!important;
+  min-height:38px!important;
+  padding:2px!important;
+  font-size:16px!important;
+}
+@media(max-width:380px){
+  #customModal .size-qty-row>.qty-field{flex-basis:132px!important;width:132px!important;min-width:132px!important}
+  #customModal .size-qty-row .qty-control button{flex-basis:32px!important;width:32px!important;min-width:32px!important}
+  #customModal .size-qty-row .qty-control input{flex-basis:36px!important;width:36px!important;max-width:36px!important}
+}
 </style>
 </head>
 <body>
